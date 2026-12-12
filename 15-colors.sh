@@ -16,9 +16,9 @@ echo "Script started execution at ${date+"%F%T"}" &>> logs_file
 
 validate(){
     if [ $1 -ne 0 ]; then
-       echo "${2}...${R}FAILED${N}" | tee -a $logs_file
+       echo -e "${2}...${R}FAILED${N}" | tee -a $logs_file
     else
-       echo "${2}...${G}SUCCESS${N}" | tee -a $logs_file
+       echo -e "${2}...${G}SUCCESS${N}" | tee -a $logs_file
     fi
 }
 
@@ -30,7 +30,9 @@ do
      dnf install ${package} -y &>> $logs_file
      validate $? "Installing ${package}"
   else
-     echo "${package} is already installed...${Y}SKIPPING${N}"
+     echo -e "${package} is already installed...${Y}SKIPPING${N}"
   fi 
 done 
+
+echo "Script ended execution at ${date+"%F%T"}" &>> $logs_file
 

@@ -22,7 +22,7 @@ validate(){
 dnf install nginx -y &>>$logs_file
 validate $? "Nginx Installation"
 dnf install mysql -y &>>$logs_file
-validte $? "Mysql Installation"
+validate $? "Mysql Installation"
 
 echo "Script execution completed at ${date+"%F%T"}" &>>$logs_file 
 

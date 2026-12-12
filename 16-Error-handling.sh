@@ -37,4 +37,4 @@ done
 
 echo "Script ended execution at ${date+"%F%T"}" &>> $logs_file
 
-trap "echo "Error at $LINENO",command:"$BASH_COMMAND"" ERR
+trap 'echo "Error at $LINENO",command:"$BASH_COMMAND"' ERR

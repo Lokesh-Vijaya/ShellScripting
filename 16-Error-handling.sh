@@ -33,7 +33,7 @@ do
   else
      echo -e "${package} is already installed...${Y}SKIPPING${N}"
   fi 
-donee
+done
 
 echo "Script ended execution at ${date+"%F%T"}" &>> $logs_file
 
